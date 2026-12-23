@@ -1,0 +1,834 @@
+/* colores del brief: negro #171717, blanco, gris #F2F2F2, azul #3858FF */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* para que baje suave cuando se da clic en el menú */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #171717;
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+/* el padding de arriba es 110px para que el header no tape el título cuando baja */
+section {
+  padding: 110px 8% 80px 8%;
+}
+
+/* ---------- cosas que se repiten ---------- */
+.titulo-seccion {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.subtitulo {
+  font-size: 24px;
+  margin: 50px 0 25px 0;
+}
+
+.intro {
+  max-width: 620px;
+  color: #555555;
+  margin-bottom: 35px;
+}
+
+.etiqueta {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #3858FF;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.boton {
+  display: inline-block;
+  background-color: #3858FF;
+  color: #ffffff;
+  padding: 14px 30px;
+  border-radius: 40px;
+  font-weight: 600;
+  margin-right: 10px;
+  border: 2px solid #3858FF;
+}
+
+.boton:hover {
+  background-color: #171717;
+  border-color: #171717;
+}
+
+.boton-borde {
+  background-color: transparent;
+  color: #171717;
+  border: 2px solid #171717;
+}
+
+.boton-borde:hover {
+  background-color: #171717;
+  color: #ffffff;
+}
+
+.tarjetas {
+  display: grid;
+  gap: 20px;
+}
+
+.tres {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #dddddd;
+}
+
+.tarjeta h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.tarjeta p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+
+/* ---------- header ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.logo span,
+footer h3 span {
+  color: #3858FF;
+}
+
+#menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+nav a {
+  margin-right: 25px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #3858FF;
+}
+
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background-color: #F2F2F2;
+  font-size: 16px;
+}
+
+.redes a:hover {
+  background-color: #3858FF;
+  color: #ffffff;
+}
+
+#boton-menu {
+  display: none; /* se muestra solo en celular */
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+
+/* ---------- inicio ---------- */
+#inicio {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+#inicio h1 {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.foto-inicio {
+  width: 100%;
+  height: 560px;
+  object-fit: cover; /* para que la imagen no se deforme */
+  border-radius: 30px;
+}
+
+
+/* ---------- sobre mí ---------- */
+#sobre-mi {
+  background-color: #F2F2F2;
+}
+
+.sobre-mi-arriba {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.sobre-mi-arriba > div > p {
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+.foto-sobre-mi {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.sobre-mi-arriba .tarjetas {
+  margin-top: 25px;
+}
+
+.datos .tarjeta {
+  background-color: #ffffff;
+}
+
+
+/* ---------- portafolio ---------- */
+.destacados {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.destacado img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+
+.destacado h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.destacado p {
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 10px;
+}
+
+.destacado a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3858FF;
+}
+
+.filtros {
+  margin-bottom: 30px;
+}
+
+.filtro {
+  background-color: #ffffff;
+  border: 2px solid #171717;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 0 8px 8px 0;
+}
+
+.filtro:hover {
+  border-color: #3858FF;
+  color: #3858FF;
+}
+
+/* el botón que está seleccionado */
+.filtro.activo {
+  background-color: #3858FF;
+  border-color: #3858FF;
+  color: #ffffff;
+}
+
+/* la galería va en columnas para que cada imagen conserve su forma */
+.galeria {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.trabajo {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.trabajo img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.trabajo img:hover {
+  opacity: 0.8;
+}
+
+
+/* ---------- servicios ---------- */
+#servicios {
+  background-color: #171717;
+  color: #ffffff;
+}
+
+#servicios .intro {
+  color: #bbbbbb;
+}
+
+#servicios .tarjeta {
+  background-color: #222222;
+  border-color: #3a3a3a;
+}
+
+#servicios .tarjeta p {
+  color: #cccccc;
+}
+
+
+/* ---------- contacto ---------- */
+#contacto {
+  background-color: #F2F2F2;
+}
+
+.dato-titulo {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #3858FF;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+
+/* ---------- footer ---------- */
+footer {
+  background-color: #171717;
+  color: #ffffff;
+  padding: 60px 8% 30px 8%;
+}
+
+.footer-arriba {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+footer h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+footer p {
+  font-size: 15px;
+  color: #cccccc;
+}
+
+footer a:hover {
+  color: #3858FF;
+}
+
+.footer-abajo {
+  border-top: 1px solid #3a3a3a;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.volver {
+  background-color: #3858FF;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+.volver:hover {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+
+/* ---------- ventana de la imagen grande ---------- */
+#ventana {
+  display: none; /* escondida hasta que se hace clic */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 200;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+#ventana img {
+  max-width: 90%;
+  max-height: 78vh;
+  border-radius: 12px;
+}
+
+#ventana-texto {
+  color: #ffffff;
+  margin-top: 15px;
+}
+
+#cerrar {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  color: #ffffff;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+
+/* ---------- íconos en las tarjetas ---------- */
+.tarjeta h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tarjeta h3 i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #3858FF;
+  color: #ffffff;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.item p {
+  margin: 0;
+}
+
+.icono-item {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: #eef1ff;
+  color: #3858FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-sena {
+  width: 28px;
+  height: 28px;
+}
+
+.tarjeta-ancha {
+  grid-column: span 2;
+}
+
+.herramientas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.herramienta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.herramienta p {
+  margin: 0;
+}
+
+/* cuadritos con el estilo de los logos de adobe */
+.logo-herramienta {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.ai { background-color: #330000; color: #FF9A00; }
+.ps { background-color: #001E36; color: #31A8FF; }
+.pr { background-color: #00005B; color: #9999FF; }
+.ae { background-color: #00005B; color: #9999FF; }
+.ia { background-color: #3858FF; color: #ffffff; font-size: 20px; }
+
+.icono-servicio {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background-color: #3858FF;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+
+/* ---------- contacto con cartas ---------- */
+.cartas-contacto {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.carta {
+  background-color: #ffffff;
+  padding: 35px 30px;
+  border-radius: 24px;
+  border: 1px solid #dddddd;
+  display: block;
+}
+
+.carta:hover {
+  background-color: #3858FF;
+  color: #ffffff;
+  border-color: #3858FF;
+}
+
+.icono-carta {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #3858FF;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.carta:hover .icono-carta {
+  background-color: #ffffff;
+  color: #3858FF;
+}
+
+.carta h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.carta p {
+  color: #555555;
+  margin-bottom: 18px;
+}
+
+.carta:hover p {
+  color: #ffffff;
+}
+
+.carta span {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.redes-grandes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 12px 24px;
+  border-radius: 40px;
+  margin: 0 10px 10px 0;
+  font-weight: 500;
+}
+
+.redes-grandes a i {
+  color: #3858FF;
+  font-size: 20px;
+}
+
+.redes-grandes b {
+  color: #777777;
+  font-weight: 400;
+}
+
+.redes-grandes a:hover {
+  background-color: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+
+/* ---------- footer con íconos ---------- */
+.footer-link {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #cccccc;
+}
+
+.footer-link i {
+  width: 22px;
+  color: #3858FF;
+}
+
+a.footer-link:hover {
+  color: #ffffff;
+}
+
+
+/* ---------- botones fijos (whatsapp y subir) ---------- */
+#boton-whatsapp,
+#boton-subir {
+  position: fixed;
+  right: 25px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  z-index: 150;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#boton-subir {
+  bottom: 25px;
+  background-color: #3858FF;
+  border: 2px solid #ffffff;
+  font-size: 22px;
+  /* empieza escondido y aparece cuando se baja (lo hace el javascript) */
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+#boton-subir.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#boton-subir:hover {
+  background-color: #171717;
+}
+
+#boton-whatsapp {
+  bottom: 95px; /* justo encima del botón de subir */
+  background-color: #25D366;
+  font-size: 32px;
+}
+
+#boton-whatsapp:hover {
+  background-color: #1da851;
+}
+
+
+/* ---------- tablet ---------- */
+@media (max-width: 900px) {
+  .destacados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeria {
+    column-count: 2;
+  }
+
+  .tres {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sobre-mi-arriba {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-sobre-mi {
+    min-height: 0;
+    height: 380px;
+  }
+}
+
+
+/* ---------- celular ---------- */
+@media (max-width: 700px) {
+  section {
+    padding: 100px 6% 60px 6%;
+  }
+
+  header {
+    padding: 0 6%;
+  }
+
+  #boton-menu {
+    display: block;
+  }
+
+  /* el menú se esconde y sale cuando se le agrega la clase "abierto" con javascript */
+  #menu {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px 6%;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  #menu.abierto {
+    display: flex;
+  }
+
+  nav a {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 17px;
+  }
+
+  .redes a {
+    margin: 0 10px 0 0;
+  }
+
+  #inicio {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  #inicio h1 {
+    font-size: 36px;
+  }
+
+  .foto-inicio {
+    height: 380px;
+  }
+
+  .titulo-seccion {
+    font-size: 34px;
+  }
+
+  .tres,
+  .destacados,
+  .cartas-contacto,
+  .herramientas,
+  .footer-arriba {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-ancha {
+    grid-column: auto;
+  }
+
+  #boton-whatsapp,
+  #boton-subir {
+    right: 15px;
+    width: 50px;
+    height: 50px;
+  }
+
+  #boton-subir {
+    bottom: 15px;
+  }
+
+  #boton-whatsapp {
+    bottom: 77px;
+    font-size: 28px;
+  }
+
+  .galeria {
+    column-count: 1;
+  }
+
+  .footer-abajo {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .boton {
+    margin-bottom: 10px;
+  }
+}
